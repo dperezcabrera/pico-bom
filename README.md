@@ -10,7 +10,7 @@ Pass the train as a constraints file and list only what you use:
 
 ```bash
 pip install \
-  -c https://raw.githubusercontent.com/dperezcabrera/pico-bom/main/2026.14.txt \
+  -c https://raw.githubusercontent.com/dperezcabrera/pico-bom/main/2026.15.txt \
   pico-boot pico-fastapi pico-sqlalchemy
 ```
 
@@ -20,6 +20,7 @@ Constraints do not install anything by themselves: they pin whatever you name (a
 
 | Train | Highlights |
 |---|---|
+| [2026.15](2026.15.txt) | pico-testing 0.2.1: the public API is declared with `__all__`. Validated against FastAPI 0.162, Starlette 1.10 and SQLAlchemy 2.1.6. |
 | [2026.14](2026.14.txt) | pico-fastapi 0.4.4: the `status_code` given to a route decorator reaches the response (`@post(..., status_code=201)` answered 200), and pico-ioc 2.5.2: lifecycle scans no longer evaluate properties, so a component whose property raises before startup (such as the MCP SDK's `MCPServer.session_manager`) boots |
 | [2026.13](2026.13.txt) | pico-fastapi 0.4.3: FastAPI >= 0.142 ships built-in OpenTelemetry; `fastapi.telemetry` now defaults to `{"auto_configure": False}` so FastAPI never adds a second exporter next to pico-otel's |
 | [2026.12](2026.12.txt) | Dependency floors that work: 16 patch releases raise every declared floor to what the module's suite proves (e.g. pico-ioc >= 2.3.3 fleet-wide, SQLAlchemy >= 2.0.46, celery >= 5.5), and every module's CI now runs the suite with its floors pinned |
