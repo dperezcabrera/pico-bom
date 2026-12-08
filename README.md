@@ -10,7 +10,7 @@ Pass the train as a constraints file and list only what you use:
 
 ```bash
 pip install \
-  -c https://raw.githubusercontent.com/dperezcabrera/pico-bom/main/2026.15.txt \
+  -c https://raw.githubusercontent.com/dperezcabrera/pico-bom/main/2026.16.txt \
   pico-boot pico-fastapi pico-sqlalchemy
 ```
 
@@ -20,6 +20,7 @@ Constraints do not install anything by themselves: they pin whatever you name (a
 
 | Train | Highlights |
 |---|---|
+| [2026.16](2026.16.txt) | Post-quantum auth: pico-server-auth 0.3.0 signs with ML-DSA-87 by default and pico-client-auth 0.8.0 verifies it with `cryptography`, no liboqs. Breaking for auth users: see both changelogs |
 | [2026.15](2026.15.txt) | pico-testing 0.2.1: the public API is declared with `__all__`. Validated against FastAPI 0.162, Starlette 1.10 and SQLAlchemy 2.1.6. |
 | [2026.14](2026.14.txt) | pico-fastapi 0.4.4: the `status_code` given to a route decorator reaches the response (`@post(..., status_code=201)` answered 200), and pico-ioc 2.5.2: lifecycle scans no longer evaluate properties, so a component whose property raises before startup (such as the MCP SDK's `MCPServer.session_manager`) boots |
 | [2026.13](2026.13.txt) | pico-fastapi 0.4.3: FastAPI >= 0.142 ships built-in OpenTelemetry; `fastapi.telemetry` now defaults to `{"auto_configure": False}` so FastAPI never adds a second exporter next to pico-otel's |

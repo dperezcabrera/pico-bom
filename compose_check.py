@@ -86,6 +86,7 @@ def main() -> int:
 
     jwks = asyncio.run(call("/api/v1/auth/jwks"))
     assert jwks.status_code == 200 and jwks.json()["keys"], jwks.text
+    assert jwks.json()["keys"][0]["alg"] == "ML-DSA-87", jwks.text
 
     container.shutdown()
     installed = sorted(d.metadata["Name"] for d in distributions() if d.metadata["Name"].startswith("pico-"))
